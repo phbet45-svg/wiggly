@@ -1,0 +1,6 @@
+{
+  "name": "Wiggly Moda Feminina",
+  "description": "Site moderno, premium e luxuoso para a loja de moda feminina Wiggly em Icaraí, Niterói - RJ. Contém vitrine de produtos, carrinho de compras inteligente, cálculo de frete por CEP, integração com WhatsApp e Painel do Administrador integrado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

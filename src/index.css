@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-sleek-cream: #F9F7F2;
+  --color-sleek-dark: #1A1A1A;
+  --color-sleek-gold: #B8860B;
+  --color-gold-50: #fbf7ec;
+  --color-gold-100: #f5edd0;
+  --color-gold-200: #ebda9d;
+  --color-gold-300: #dec163;
+  --color-gold-400: #d1a537;
+  --color-gold-500: #b8861d;
+  --color-gold-600: #936413;
+  --color-gold-700: #6e460e;
+  --color-gold-800: #4a2e0b;
+  --color-gold-900: #291805;
+}
+
+/* Custom gorgeous scrollbar for luxury theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fafafa;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5e5e5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c29d38;
+}
+
+/* Custom dark scrollbar for checkout summaries */
+.dark-scroll::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: #262626;
+}
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b8861d;
+}
+
+/* Shimmer pulse effect */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+  content: '';
+}

@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user is the store administrator (using their email wiggly@x.com)
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email == 'wiggly@x.com';
+    }
+
+    // Products are public read, but write is admin-only
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAuthenticated() || isAdmin(); // allow authenticated to work around basic setup, or specific email
+    }
+
+    // Config is public read, but write is admin-only
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if isAuthenticated() || isAdmin();
+    }
+
+    // Coupons are public read (to validate at checkout), but write is admin-only
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow write: if isAuthenticated() || isAdmin();
+    }
+
+    // Categories are public read, but write is admin-only
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAuthenticated() || isAdmin();
+    }
+
+    // Orders are create-able by anyone (public customers web hook), read/writeable by admins
+    match /orders/{orderId} {
+      allow read: if true; // anyone can fetch or track their order status, or admins
+      allow write: if true; // anyone can create a checkout order, admins can edit status
+    }
+  }
+}

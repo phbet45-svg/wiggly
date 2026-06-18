@@ -188,7 +188,7 @@ export default function AdminPanel({
       name: productForm.name,
       description: productForm.description,
       price: Number(productForm.price),
-      promoPrice: productForm.promoPrice ? Number(productForm.promoPrice) : undefined,
+      promoPrice: productForm.promoPrice ? Number(productForm.promoPrice) : null,
       category: productForm.category,
       sizes,
       colors,
@@ -475,8 +475,8 @@ export default function AdminPanel({
           color: item.color,
           price: item.product.promoPrice || item.product.price
         })),
-        couponCode: pdvCoupon ? pdvCoupon.code : undefined,
-        discountAmount: pdvCoupon ? disc : undefined,
+        couponCode: pdvCoupon ? pdvCoupon.code : null,
+        discountAmount: pdvCoupon ? disc : null,
         subtotal: sub,
         total: tot,
         status: 'Pago', // Balcão sales are instantly finalized

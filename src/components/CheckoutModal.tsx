@@ -192,8 +192,8 @@ export default function CheckoutModal({
           color: item.color,
           price: item.price
         })),
-        couponCode: appliedCoupon ? appliedCoupon.code : undefined,
-        discountAmount: appliedCoupon ? discountAmount : undefined,
+        couponCode: appliedCoupon ? appliedCoupon.code : null,
+        discountAmount: appliedCoupon ? discountAmount : null,
         subtotal,
         total: grandTotal,
         status: 'Pendente',
